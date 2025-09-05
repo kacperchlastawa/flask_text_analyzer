@@ -1,0 +1,154 @@
+/* ---------------------------
+   Podstawowe style body i fonty
+---------------------------- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f5f5; /* jaśniejsze, stonowane tło */
+    color: #333;
+}
+
+h1, h2, h3, h4 {
+    font-weight: 600;
+}
+
+p {
+    line-height: 1.6;
+}
+
+/* ---------------------------
+   Navbar
+---------------------------- */
+.navbar {
+    background: linear-gradient(90deg, #6c757d, #495057); /* stonowane szarości */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.navbar-nav .nav-link {
+    font-weight: 500;
+    transition: color 0.3s ease, transform 0.2s ease;
+    color: #e9ecef;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+    color: #adb5bd !important; /* stonowany jasny kolor */
+    transform: scale(1.03);
+}
+
+/* ---------------------------
+   Karty
+---------------------------- */
+.card {
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-color: #ffffff;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+/* ---------------------------
+   List-group
+---------------------------- */
+.list-group-item {
+    border: none;
+    border-radius: 6px;
+    margin-bottom: 6px;
+    transition: background 0.3s ease;
+    background-color: #f8f9fa;
+}
+
+.list-group-item:hover {
+    background-color: #e9ecef;
+}
+
+/* ---------------------------
+   Przycisk
+---------------------------- */
+.btn-primary {
+    background-color: #6c757d;
+    border: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+    transform: scale(1.03);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.btn-success {
+    background-color: #28a745;
+    border: none;
+}
+
+.btn-outline-secondary {
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    color: #495057;
+    border-color: #adb5bd;
+}
+
+.btn-outline-secondary:hover {
+    background-color: #495057;
+    color: white;
+    border-color: #495057;
+}
+
+/* ---------------------------
+   Footer
+---------------------------- */
+footer {
+    background: #6c757d;
+    color: white;
+    box-shadow: 0 -4px 8px rgba(0,0,0,0.05);
+}
+
+footer a {
+    color: #dee2e6;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* ---------------------------
+   Textarea
+---------------------------- */
+textarea.form-control {
+    border-radius: 10px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+    transition: box-shadow 0.3s ease;
+}
+
+textarea.form-control:focus {
+    box-shadow: 0 0 6px rgba(108,117,125,0.5);
+}
+
+/* ---------------------------
+   Obrazy
+---------------------------- */
+img {
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+/* ---------------------------
+   Responsywne marginesy
+---------------------------- */
+@media (max-width: 768px) {
+    h1.display-4 {
+        font-size: 2rem;
+    }
+    .btn-lg {
+        width: 100%;
+    }
+}

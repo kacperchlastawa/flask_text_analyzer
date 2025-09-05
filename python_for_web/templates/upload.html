@@ -1,0 +1,26 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-6">
+      <h1 class="display-5 mb-4 text-center">Upload a Text File</h1>
+      <p class="text-center text-muted mb-4">Select a .txt file to analyze its content.</p>
+
+      <div class="card shadow-sm p-4">
+        <form method="POST" enctype="multipart/form-data">
+          <div class="mb-3">
+            <input class="form-control" type="file" name="file" accept=".txt">
+          </div>
+          <div class="d-grid">
+            <button type="submit" class="btn btn-primary btn-lg">Upload and Analyze</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="text-center mt-4">
+        <a href="{{ url_for('post') }}" class="btn btn-outline-secondary">Back to Text Analyzer</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

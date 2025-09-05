@@ -1,0 +1,29 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8 text-center">
+      <h1 class="display-4 mb-3">Welcome to {{ name }}</h1>
+      <p class="lead mb-4">
+        This application cleans texts and analyzes the number of words, characters, and most frequent words.
+        Explore it by clicking <strong>"Text Analyzer"</strong> in the menu.
+      </p>
+
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <h4 class="card-title mb-3">Technologies used</h4>
+          <div class="d-flex flex-wrap justify-content-center gap-2">
+            {% for tech in techs %}
+              <span class="badge bg-primary fs-6">{{ tech }}</span>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4">
+
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="text-center mb-4">
+        <h1 class="display-4">About {{ name }}</h1>
+        <hr class="mx-auto" style="width: 60px; border-top: 3px solid #0d6efd;">
+      </div>
+
+      <div class="card shadow-sm p-4">
+        <p class="lead mb-3">
+          This is a simple web application built with Flask that analyzes text input by users.
+        </p>
+        <p class="mb-3">
+          It provides statistics such as <strong>word count</strong>, <strong>character count</strong>, 
+          <strong>average word length</strong>, and <strong>word frequency</strong>.
+        </p>
+        <p>
+          The application is designed to help users understand the composition of their text.
+        </p>
+      </div>
+
+      <div class="text-center mt-4">
+        <a href="{{ url_for('home') }}" class="btn btn-outline-primary btn-lg">Back to Home</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

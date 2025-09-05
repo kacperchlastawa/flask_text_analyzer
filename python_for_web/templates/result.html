@@ -1,0 +1,49 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="container py-5">
+  <div class="text-center mb-5">
+    <h1 class="display-4 mb-3">Wynik analizy tekstu</h1>
+    <p class="text-muted">Szczegółowe statystyki Twojego tekstu oraz wizualizacja najczęstszych słów.</p>
+  </div>
+
+  {% if analysis %}
+    <div class="row g-4">
+      <!-- Statystyki tekstu -->
+      <div class="col-md-6">
+        <div class="list-group shadow-sm">
+          <li class="list-group-item"><strong>Liczba słów:</strong> {{ analysis['Total number of words'] }}</li>
+          <li class="list-group-item"><strong>Liczba znaków:</strong> {{ analysis['Number of character'] }}</li>
+          <li class="list-group-item"><strong>Różnorodność słownictwa:</strong> {{ (analysis['variety'] * 100) | round(2) }}%</li>
+          <li class="list-group-item">
+            <strong>Najczęstsze słowo:</strong>
+            {% if analysis['max_frequency'][0] %}"{{ analysis['max_frequency'][0] }}" ({{ analysis['max_frequency'][1] }} razy){% else %}Brak{% endif %}
+          </li>
+          <li class="list-group-item"><strong>Średnia długość słowa:</strong> {{ analysis['average_word_length'] | round(2) }} znaków</li>
+          <li class="list-group-item"><strong>Liczba zdań:</strong> {{ analysis['sentences_count'] }}</li>
+          <li class="list-group-item"><strong>Najdłuższe słowo:</strong> {{ analysis['longest_word'] }}</li>
+          <li class="list-group-item"><strong>Najkrótsze słowo:</strong> {{ analysis['shortest_word'] }}</li>
+          <li class="list-group-item"><strong>Średnia ilość słów w zdaniu:</strong> {{ analysis['average_word_count_in_sentence'] | round(2) }}</li>
+        </div>
+      </div>
+
+      <!-- Wykres -->
+      <div class="col-md-6 text-center">
+        {% if analysis['pie_chart'] %}
+          <div class="card shadow-sm p-3">
+            <h4 class="card-title mb-3">Top 5 najczęstszych słów</h4>
+            <img src="{{ url_for('static', filename=analysis['pie_chart']) }}" class="img-fluid rounded" alt="Wykres top 5 słów">
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="text-center mt-5">
+      <a href="{{ url_for('post') }}" class="btn btn-primary btn-lg">Analizuj kolejny tekst</a>
+    </div>
+  {% else %}
+    <div class="alert alert-warning text-center" role="alert">
+      Brak danych do wyświetlenia.
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
